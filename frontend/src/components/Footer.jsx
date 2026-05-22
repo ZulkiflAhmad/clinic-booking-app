@@ -1,120 +1,110 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaHeartPulse } from 'react-icons/fa6';
-
+import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaHeartPulse, FaMapLocationDot, FaPhone, FaEnvelope, FaClock } from 'react-icons/fa6';
 const Footer = () => {
   return (
-    <footer className="bg-dark text-white mt-20">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 font-bold text-2xl text-secondary mb-4">
-              <FaHeartPulse className="text-red-500" />
-              MediCare
+    <footer className="bg-dark text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 py-16">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="bg-gradient-to-br from-secondary-500 to-secondary-600 p-2 rounded-lg">
+                <FaHeartPulse className="text-dark text-lg" />
+              </div>
+              <span className="font-bold text-xl bg-gradient-to-r from-secondary-400 to-secondary-500 bg-clip-text text-transparent">
+                MediCare
+              </span>
             </div>
-            <p className="text-gray-400">
-              Quality healthcare at your fingertips. Book appointments with trusted doctors.
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-md">
+              Quality healthcare at your fingertips. We connect patients with trusted doctors, making appointment booking simple and convenient.
             </p>
+            <div className="flex gap-3">
+              {[
+                { icon: FaFacebook, href: '#' },
+                { icon: FaTwitter, href: '#' },
+                { icon: FaInstagram, href: '#' },
+                { icon: FaLinkedin, href: '#' },
+              ].map(({ icon: Icon, href }, i) => (
+                <a
+                  key={i}
+                  href={href}
+                  className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-800 text-gray-400 hover:bg-secondary-500 hover:text-dark transition-all duration-200"
+                >
+                  <Icon className="text-sm" />
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <Link to="/" className="hover:text-secondary transition">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/doctors" className="hover:text-secondary transition">
-                  Doctors
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-secondary transition">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-secondary transition">
-                  Contact
-                </Link>
-              </li>
+            <h3 className="font-semibold text-sm uppercase tracking-wider text-gray-300 mb-4">Quick Links</h3>
+            <ul className="space-y-3">
+              {[
+                { to: '/', label: 'Home' },
+                { to: '/doctors', label: 'Find Doctors' },
+                { to: '/about', label: 'About Us' },
+                { to: '/contact', label: 'Contact' },
+              ].map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className="text-gray-400 hover:text-secondary-400 transition-colors text-sm">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Services */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Services</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <Link to="/doctors?spec=General%20Checkup" className="hover:text-secondary transition">
-                  General Checkup
-                </Link>
-              </li>
-              <li>
-                <Link to="/doctors?spec=Dental%20Care" className="hover:text-secondary transition">
-                  Dental Care
-                </Link>
-              </li>
-              <li>
-                <Link to="/doctors?spec=Cardiology" className="hover:text-secondary transition">
-                  Cardiology
-                </Link>
-              </li>
-              <li>
-                <Link to="/doctors?spec=Neurology" className="hover:text-secondary transition">
-                  Neurology
-                </Link>
-              </li>
+            <h3 className="font-semibold text-sm uppercase tracking-wider text-gray-300 mb-4">Services</h3>
+            <ul className="space-y-3">
+              {[
+                { to: '/doctors?spec=General%20Checkup', label: 'General Checkup' },
+                { to: '/doctors?spec=Dental%20Care', label: 'Dental Care' },
+                { to: '/doctors?spec=Cardiology', label: 'Cardiology' },
+                { to: '/doctors?spec=Neurology', label: 'Neurology' },
+              ].map(({ to, label }) => (
+                <li key={label}>
+                  <Link to={to} className="text-gray-400 hover:text-secondary-400 transition-colors text-sm">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact & Social */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Contact & Follow</h3>
-            <p className="text-gray-400 mb-4">
-              📞 +92 (042) 6840-5000
-              <br />
-              📍 BZU Multan, Pakistan
-              <br />
-              📧 info@medicare.com
-            </p>
-            <div className="flex gap-4 text-2xl">
-              <a href="#" className="hover:text-secondary transition">
-                <FaFacebook />
-              </a>
-              <a href="#" className="hover:text-secondary transition">
-                <FaTwitter />
-              </a>
-              <a href="#" className="hover:text-secondary transition">
-                <FaInstagram />
-              </a>
-              <a href="#" className="hover:text-secondary transition">
-                <FaLinkedin />
-              </a>
-            </div>
+            <h3 className="font-semibold text-sm uppercase tracking-wider text-gray-300 mb-4">Contact</h3>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-2.5 text-gray-400 text-sm">
+                <FaMapLocationDot className="mt-0.5 text-secondary-500 text-xs" />
+                <span>BZU Multan, Punjab, Pakistan</span>
+              </li>
+              <li className="flex items-center gap-2.5 text-gray-400 text-sm">
+                <FaPhone className="text-secondary-500 text-xs" />
+                <span>+92 (042) 6840-5000</span>
+              </li>
+              <li className="flex items-center gap-2.5 text-gray-400 text-sm">
+                <FaEnvelope className="text-secondary-500 text-xs" />
+                <span>info@medicare.com</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-gray-400 text-sm">
+                <FaClock className="mt-0.5 text-secondary-500 text-xs" />
+                <span>Mon-Fri: 9AM-6PM<br />Sat: 10AM-4PM</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <hr className="border-gray-700 mb-8" />
-
-        {/* Bottom */}
-        <div className="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
-          <p>&copy; 2026 MediCare. All rights reserved.</p>
-          <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-secondary transition">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-secondary transition">
-              Terms of Service
-            </a>
-            <a href="#" className="hover:text-secondary transition">
-              Cookie Policy
-            </a>
+        <div className="py-6 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} MediCare. All rights reserved.
+          </p>
+          <div className="flex gap-6">
+            {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((item) => (
+              <a key={item} href="#" className="text-gray-500 hover:text-secondary-400 transition-colors text-sm">
+                {item}
+              </a>
+            ))}
           </div>
         </div>
       </div>
